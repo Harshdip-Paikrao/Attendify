@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Attendance System</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- QR Code generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+  <!-- QR Code scanner -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <!-- html2canvas -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <!-- <img src="assests\Attendify.png" alt="Tool Logo" /> -->
+        <span>Attendify</span>
+      </div>
+
+      
+
+      <nav class="nav">
+        <!-- <a href="#tool">Tool</a>
+        <a href="#features">Features</a> -->
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>QR-Based Attendance Management System</h1>
+        <p>
+          Generate QR codes and mark attendance digitally.
+          Simple, fast, and secure attendance management.
+          Track attendance without paperwork or manual entry.
+          Perfect for colleges, classrooms, and offices.
+        </p>
+        <button class="btn primary" id="startPreviewBtn">
+          Start Preview
+        </button>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="assests\hero-social-preview.png"
+          alt="Social Preview Illustration"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN TITLE ===== -->
+  <h1>QR Code Attendance System</h1>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="container">
+
+    <!-- ADD STUDENT -->
+    <div class="section">
+      <h2>Add Student & Generate QR Code</h2>
+
+      <input
+        type="text"
+        id="name"
+        placeholder="Enter Name"
+        required
+      />
+
+      <input
+        type="text"
+        id="roll"
+        placeholder="Enter Roll Number"
+        required
+      />
+
+      <button id="generateBtn">Generate QR Code</button>
+    </div>
+
+    <!-- GENERATED QR -->
+    <div
+      id="qrDisplayContainer"
+      class="section"
+      style="display: none; text-align: center; min-width: 220px;"
+    >
+      <h2>Generated QR Code</h2>
+
+      <div id="userInfo" style="margin-bottom: 10px;"></div>
+
+      <div id="qrcode"></div>
+
+      <button id="downloadQrBtn" style="margin-top: 12px;">
+        Download QR Code
+      </button>
+    </div>
+
+    <!-- SCANNER -->
+    <div class="section">
+      <h2>Mark Attendance (Scan QR)</h2>
+      <div id="reader"></div>
+    </div>
+
+  </div>
+
+  <!-- ===== ATTENDANCE TABLE ===== -->
+  <div class="attendance-section">
+    <h2>Attendance Table</h2>
+
+    <table id="attendanceTable">
+      <thead>
+        <tr>
+          <th>Roll Number</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Attendance Count</th>
+
+
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <p>© 2026  Designed with ❤️ using HTML, CSS & JS</p>
+  </footer>
+
+  <!-- ===== SCRIPT ===== -->
+  <script src="script.js"></script>
+
+</body>
+</html>
